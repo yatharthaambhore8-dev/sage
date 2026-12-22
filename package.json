@@ -1,0 +1,49 @@
+{
+  "name": "sage",
+  "productName": "Sage",
+  "version": "0.1.2",
+  "private": true,
+  "description": "Sage, a personal desktop assistant for Windows",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "test:ui": "node scripts/ui-check.mjs",
+    "test:chat": "node scripts/chat-check.mjs",
+    "test:input": "node scripts/input-check.mjs",
+    "test:voice": "node scripts/voice-check.mjs",
+    "dist": "npm run build && node scripts/get-uv.mjs && electron-builder --win"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-devanagari": "^5.3.1",
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.91.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "zustand": "^5.1.0"
+  },
+  "author": "Sage"
+}

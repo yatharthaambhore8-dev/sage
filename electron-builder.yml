@@ -1,0 +1,33 @@
+appId: com.sage.assistant
+productName: Sage
+directories:
+  output: dist
+  buildResources: resources
+# Only the built app goes in. The voice clip and the voice samples never leave this PC.
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: resources
+    to: .
+    filter: [win-helper.ps1, tray.png, uv.exe]
+  - from: voice-service
+    to: voice-service
+    filter: ['**/*', '!samples.py', '!**/__pycache__/**']
+win:
+  target: nsis
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: Sage-Setup-${version}.exe
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+npmRebuild: false
+electronLanguages: [en-US, hi]

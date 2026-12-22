@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+test-output/
+# Samples of the cloned voice also stay on this PC
+voice-samples/
+*.log
+.env*
+resources/uv.exe
+# The voice reference clip stays on this PC only
+assets/voice/*
+!assets/voice/.gitkeep
+__pycache__/
+*.pyc
